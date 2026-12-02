@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home Expense Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div>
+            <h1>Home Finance</h1>
+            <p>Smart Household Money Manager</p>
+        </div>
+
+        <span id="currentDate"></span>
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="month-section">
+        <div>
+            <h2>Dashboard Overview</h2>
+            <p>Manage your household finances</p>
+        </div>
+
+        <input type="month" id="monthFilter">
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card balance-card">
+            <div class="card-icon">₹</div>
+            <p>Left Balance</p>
+            <h2 id="balance">₹0</h2>
+            <small>Available money</small>
+        </div>
+
+        <div class="summary-card income-card">
+            <div class="card-icon">↗</div>
+            <p>Total Income</p>
+            <h2 id="income">₹0</h2>
+            <small>All money received</small>
+        </div>
+
+        <div class="summary-card expense-card">
+            <div class="card-icon">↘</div>
+            <p>Total Expenses</p>
+            <h2 id="expense">₹0</h2>
+            <small>Total money spent</small>
+        </div>
+
+        <div class="summary-card saving-card">
+            <div class="card-icon">◈</div>
+            <p>Net Savings</p>
+            <h2 id="savings">₹0</h2>
+            <small>Income minus expenses</small>
+        </div>
+
+    </section>
+
+
+    <!-- ADD TRANSACTION -->
+
+    <section class="main-grid">
+
+        <div class="panel">
+
+            <h2>Add New Transaction</h2>
+            <p class="panel-subtitle">
+                Add any income or household expense
+            </p>
+
+            <!-- TRANSACTION TYPE -->
+
+            <div class="transaction-options">
+
+                <button type="button"
+                    class="type-btn expense-active"
+                    id="expenseBtn"
+                    onclick="setTransactionType('expense')">
+                    − Add Expense
+                </button>
+
+                <button type="button"
+                    class="type-btn"
+                    id="incomeBtn"
+                    onclick="setTransactionType('income')">
+                    + Add Income
+                </button>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+                <label>Income Source / Expense Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="e.g. Salary, Grocery, Rent"
+                    required
+                >
+
+
+                <label>Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+
+                <label>Category</label>
+
+                <select id="category" required>
+                </select>
+
+
+                <label>Date</label>
+
+                <input type="date" id="date" required>
+
+
+                <button type="submit" class="primary-btn" id="submitBtn">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- TRANSACTION HISTORY -->
+
+        <div class="panel history-panel">
+
+            <h2>Transaction History</h2>
+
+            <p class="panel-subtitle">
+                All your income and expenses
+            </p>
+
+            <div class="filter-row">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search transactions..."
+                >
+
+                <select id="filterType">
+                    <option value="all">All</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No transactions found.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY REPORT -->
+
+    <section class="panel report-panel">
+
+        <h2>Monthly Financial Report</h2>
+
+        <p class="panel-subtitle">
+            Complete monthly financial summary
+        </p>
+
+        <div class="report-grid">
+
+            <div class="report-item">
+                <span>Total Income</span>
+                <h3 id="reportIncome">₹0</h3>
+            </div>
+
+            <div class="report-item">
+                <span>Total Expenses</span>
+                <h3 id="reportExpense">₹0</h3>
+            </div>
+
+            <div class="report-item">
+                <span>Net Savings</span>
+                <h3 id="reportSavings">₹0</h3>
+            </div>
+
+            <div class="report-item">
+                <span>Total Transactions</span>
+                <h3 id="reportCount">0</h3>
+            </div>
+
+        </div>
+
+
+        <div class="progress-section">
+
+            <div class="progress-info">
+                <span>Income Used</span>
+                <strong id="usagePercent">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        © 2026 Home Finance Manager | Manage Money Smartly
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
